@@ -1,0 +1,219 @@
+{
+  "name": "Kinetic Split Typography",
+  "slug": "kinetic-split-typography",
+  "version": 1,
+  "description": "A bold grotesk headline is split into horizontal slices that fly in from alternating sides, settle into alignment, and then parallax against the pointer at different depths.",
+  "dependencies": [],
+  "authorName": "@ybouane",
+  "authorUrl": "https://x.com/ybouane",
+  "tags": [
+    "typography",
+    "kinetic",
+    "editorial",
+    "agency",
+    "portfolio",
+    "fashion",
+    "launch",
+    "parallax",
+    "split"
+  ],
+  "category": "Typography",
+  "featured": true,
+  "dateCreated": 1780272000000,
+  "poster": "/images/heroes/kinetic-split-typography.png",
+  "install": {
+    "package": "@crazygl/hero-kinetic-split-typography"
+  },
+  "config": {
+    "managedWidth": true,
+    "innerWidth": 1280,
+    "managedHeight": true,
+    "defaultHeight": 720,
+    "styleInheritance": "none",
+    "usesCanvas": true,
+    "usesWebGL": false,
+    "usesThree": false,
+    "pointerTracking": true,
+    "resizeTracking": true,
+    "scrollTracking": false,
+    "supportsImages": false,
+    "supportsTransparency": true,
+    "interactive": true,
+    "supportsFontCustomization": true,
+    "interactivityModes": [
+      "pointer",
+      "none"
+    ],
+    "interactivity": "pointer"
+  },
+  "customizer": {
+    "sections": [
+      {
+        "label": "Content",
+        "fields": [
+          {
+            "id": "heading",
+            "label": "Heading",
+            "type": "text",
+            "default": "FUTURES IN MOTION",
+            "description": "The headline that gets rasterised and sliced. Short, bold phrases read best."
+          },
+          {
+            "id": "subheading",
+            "label": "Subheading",
+            "type": "textarea",
+            "default": "An independent studio building identities, interfaces and editorial systems for brands ready to move differently.",
+            "description": "Optional supporting line under the sliced headline. Leave empty to hide it."
+          },
+          {
+            "id": "ctaLabel",
+            "label": "CTA label",
+            "type": "text",
+            "default": "View the work",
+            "description": "Optional call-to-action button label. Leave empty to hide the button."
+          },
+          {
+            "id": "onCTAClick",
+            "label": "CTA link / handler",
+            "type": "text",
+            "default": "",
+            "description": "URL to navigate to when the CTA is clicked. From code you can also pass a function \u2014 same prop name, type-detected at runtime."
+          }
+        ]
+      },
+      {
+        "label": "Slicing",
+        "fields": [
+          {
+            "id": "sliceCount",
+            "label": "Slice count",
+            "type": "slider",
+            "default": 10,
+            "min": 4,
+            "max": 20,
+            "step": 1,
+            "description": "How many horizontal bands the headline is cut into. 8-12 reads as deliberate editorial slicing; above 16 starts to glitch."
+          },
+          {
+            "id": "sliceMaxOffset",
+            "label": "Static offset",
+            "type": "slider",
+            "default": 0.035,
+            "min": 0,
+            "max": 0.4,
+            "step": 0.005,
+            "description": "Maximum constant horizontal offset between bands once settled. 0 = perfectly aligned, 0.4 = aggressive break."
+          },
+          {
+            "id": "headingY",
+            "label": "Heading Y position",
+            "type": "slider",
+            "default": 0.1,
+            "min": -0.5,
+            "max": 0.5,
+            "step": 0.01,
+            "unit": "vh",
+            "description": "Vertical offset of the headline stack from the canvas centre. Negative lifts it toward the top; positive pushes it down. Expressed as a fraction of the canvas height."
+          }
+        ]
+      },
+      {
+        "label": "Animation",
+        "fields": [
+          {
+            "id": "loadStagger",
+            "label": "Load stagger",
+            "type": "slider",
+            "default": 0.45,
+            "min": 0,
+            "max": 1,
+            "step": 0.02,
+            "description": "How much the per-band load-in is delayed band-to-band. 0 = all together, 1 = strong cascade."
+          },
+          {
+            "id": "loadDuration",
+            "label": "Load duration",
+            "type": "slider",
+            "default": 1.4,
+            "min": 0.5,
+            "max": 3,
+            "step": 0.05,
+            "unit": "s",
+            "description": "Seconds each band takes to slide in from off-screen."
+          }
+        ]
+      },
+      {
+        "label": "Parallax",
+        "fields": [
+          {
+            "id": "pointerParallax",
+            "label": "Pointer parallax",
+            "type": "slider",
+            "default": 0.44,
+            "min": 0,
+            "max": 2,
+            "step": 0.02,
+            "description": "How much each band shifts with the pointer. 0 = static, 1 = balanced, 2 = exaggerated."
+          },
+          {
+            "id": "depthRange",
+            "label": "Depth spread",
+            "type": "slider",
+            "default": 0.5,
+            "min": 0,
+            "max": 1,
+            "step": 0.02,
+            "description": "How much the bands' depth factors vary. 0 = all bands move equally, 1 = strong front/back stratification."
+          }
+        ]
+      },
+      {
+        "label": "Colors",
+        "fields": [
+          {
+            "id": "textColor",
+            "label": "Text colour",
+            "type": "color",
+            "default": "#0a0810",
+            "description": "Colour the headline is rasterised in."
+          },
+          {
+            "id": "bgColor",
+            "label": "Background colour",
+            "type": "color",
+            "default": "#f5f1e8",
+            "description": "Stage background. Drops out under transparent mode."
+          },
+          {
+            "id": "transparentBackground",
+            "label": "Transparent background",
+            "type": "toggle",
+            "default": false,
+            "description": "Drop the backdrop so the typography composites over whatever sits behind the hero."
+          }
+        ]
+      },
+      {
+        "label": "Typography",
+        "fields": [
+          {
+            "id": "headingFontFamily",
+            "label": "Heading Font",
+            "type": "font",
+            "default": "Archivo Black"
+          },
+          {
+            "id": "headingFontWeight",
+            "label": "Heading weight",
+            "type": "slider",
+            "default": 900,
+            "min": 700,
+            "max": 900,
+            "step": 100
+          }
+        ]
+      }
+    ]
+  }
+}

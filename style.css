@@ -1,0 +1,136 @@
+/* Kinetic Split Typography.
+   A bold grotesk headline rasterised to a canvas, sliced into horizontal
+   bands that fly in from alternating sides, settle into alignment, then
+   parallax against the pointer at different depths. Every selector is scoped
+   under the hero's data-crazygl slug so the explore page (which mounts many
+   heroes side-by-side) never bleeds styles into siblings. */
+
+crazygl-hero[data-crazygl="kinetic-split-typography"] {
+	crazygl-stage {
+		position: absolute;
+		inset: 0;
+		z-index: 0;
+		overflow: hidden;
+		/* Shallow perspective so per-band Z translations read as depth. */
+		perspective: 1400px;
+		perspective-origin: 50% 50%;
+	}
+
+	/* Soft vignette on top of the flat backdrop. */
+	.crazygl-kst-vignette {
+		position: absolute;
+		inset: 0;
+		z-index: 0;
+		pointer-events: none;
+	}
+
+	/* The band stack is centred in the stage; its width/height are set
+	   inline to the rasterised headline's dimensions so the bands
+	   reconstruct the word pixel-for-pixel at rest. */
+	.crazygl-kst-stack {
+		position: absolute;
+		left: 50%;
+		top: 50%;
+		transform: translate(-50%, -50%);
+		transform-style: preserve-3d;
+		display: flex;
+		flex-direction: column;
+		z-index: 1;
+		pointer-events: none;
+	}
+
+	/* Each band shows one horizontal row of the headline bitmap and clips
+	   its own box so an X translation slides the row sideways without
+	   leaking neighbouring rows. */
+	.crazygl-kst-band {
+		width: 100%;
+		overflow: hidden;
+		will-change: transform, opacity;
+		backface-visibility: hidden;
+	}
+
+	/* Content layer (subheading + CTA). */
+	crazygl-content {
+		position: absolute;
+		inset: 0;
+		z-index: 2;
+		pointer-events: none;
+	}
+
+	.crazygl-kst-content {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		max-width: min(680px, 86%);
+		pointer-events: none;
+	}
+
+	.crazygl-kst-sub {
+		margin: 0;
+		font:
+			500 clamp(14px, 1.25vw, 18px) / 1.5
+			system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+		letter-spacing: 0.01em;
+		opacity: 0.78;
+		text-wrap: balance;
+		pointer-events: none;
+	}
+
+	.crazygl-kst-cta {
+		margin-top: 22px;
+		display: inline-flex;
+		align-items: center;
+		gap: 0.55em;
+		padding: 0.7em 1.3em;
+		border: 1px solid currentColor;
+		border-radius: 999px;
+		font:
+			600 clamp(13px, 1vw, 15px) / 1
+			system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+		cursor: pointer;
+		pointer-events: auto;
+		transition:
+			transform 160ms ease,
+			opacity 160ms ease;
+	}
+
+	.crazygl-kst-cta:hover {
+		transform: translateY(-1px);
+		opacity: 0.9;
+	}
+
+	.crazygl-kst-cta:active {
+		transform: translateY(0);
+	}
+
+	.crazygl-kst-cta span:last-child {
+		transition: transform 160ms ease;
+	}
+
+	.crazygl-kst-cta:hover span:last-child {
+		transform: translateX(3px);
+	}
+
+	/* Accessible, visually-hidden real heading. */
+	.crazygl-kst-sr-only {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		margin: -1px;
+		padding: 0;
+		border: 0;
+		overflow: hidden;
+		clip: rect(0 0 0 0);
+		clip-path: inset(50%);
+		white-space: nowrap;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.crazygl-kst-cta,
+		.crazygl-kst-cta span:last-child {
+			transition: none;
+		}
+	}
+}
